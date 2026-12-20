@@ -28,6 +28,7 @@
 
   <nav class="tabs" role="tablist">
     <button role="tab" id="tab-cv" aria-controls="cv" aria-selected="true" data-tab="cv">Curriculum vitae</button>
+    <button role="tab" id="tab-repos" aria-controls="repos" aria-selected="false" data-tab="repos">GitHub projects</button>
     <button role="tab" id="tab-publications" aria-controls="publications" aria-selected="false" data-tab="publications">Publications</button>
   </nav>
 
@@ -95,7 +96,9 @@
         <li><a href="https://github.com/AnindBasu/Intra-day-trading-strategy-of-NASDAQ-S-P500-using-HFD-and-R">Intra Day Trading Strategy of NASDAQ S&amp;P 500</a> — high frequency data and R</li>
         <li><a href="https://github.com/AnindBasu/Barrier-Option-Pricing-using-object-oriented-coding">Barrier Option Pricing</a> — object oriented coding</li>
         <li><a href="https://github.com/AnindBasu/Efficient-delta-hedging-using-pyhton">Efficient Delta Hedging</a> — Python</li>
+        <li><a href="https://github.com/AnindBasu/Financial-Sentiment-Analysis-using-Neural-Network">Financial Sentiment Analysis</a> — neural network (CNN) and boosting (XGBoost) models in Python</li>
       </ul>
+      <p class="more">More detail on each project is in the <a href="#repos">GitHub projects</a> tab.</p>
 
       <h2>Goals on Agenda</h2>
       <ul>
@@ -103,18 +106,91 @@
       </ul>
     </section>
 
+    <section id="repos" class="panel" role="tabpanel" aria-labelledby="tab-repos" hidden>
+      <h2>Quantitative finance &amp; derivatives</h2>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/Barrier-Option-Pricing-using-object-oriented-coding">Barrier Option Pricing (Down-and-In Call)</a></h3>
+          <p class="tags">C++ · OOP · Monte Carlo</p>
+          <p>A class-based C++ Monte Carlo engine that prices a down-and-in barrier call option. Asset paths follow geometric Brownian motion with Euler discretisation, and Gaussian draws use the Box–Muller method. The price and standard deviation come from 100,000 simulated paths of 10,000 steps each.</p>
+          <p class="result">The price rises from 2.71 to 5.30 as the barrier moves from 95 to 99, closer to spot, because the option becomes more likely to activate.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/Efficient-delta-hedging-using-pyhton">Efficient Delta Hedging with Transaction Costs</a></h3>
+          <p class="tags">Python · Black–Scholes · Monte Carlo</p>
+          <p>Simulates delta hedging of European call options under Black–Scholes with proportional transaction costs. It compares rebalancing intervals by the distribution and variance of hedging error, and by the cost of each interval.</p>
+          <p class="result">Rebalancing more often reduces hedging error but raises costs sharply. There is an optimal interval where combined error and cost are lowest.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/elgunismayil0v/Avellaneda-Stoikov-numerical-simulation">Avellaneda–Stoikov Market-Making Simulation</a> <span class="badge">Team project</span></h3>
+          <p class="tags">Python · OOP (strategy pattern) · Monte Carlo · HFT</p>
+          <p>A numerical simulation of the Avellaneda–Stoikov model for optimal bid/ask quoting in a limit order book. Mid-prices follow arithmetic or geometric Brownian motion and order arrivals follow a Poisson process. The inventory-based strategy is compared with a symmetric strategy.</p>
+          <p class="result"><strong>My role:</strong> ran the Monte Carlo simulations overall, reported the results and key findings, and did the comparative PnL analysis (5-person team).</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/Intra-day-trading-strategy-of-NASDAQ-S-P500-using-HFD-and-R">Intraday Trading Strategies on NASDAQ &amp; S&amp;P 500</a></h3>
+          <p class="tags">R · High-frequency data · Backtesting</p>
+          <p>Designs and backtests momentum, mean-reversion and order-book-imbalance strategies on tick-level high-frequency data. Strategies are evaluated on PnL, Sharpe ratio, hit ratio and drawdowns, with walk-forward testing.</p>
+          <p class="result">Momentum strategies outperformed more clearly in volatile markets. Mean reversion gave steadier but lower PnL.</p>
+        </article>
+      </div>
+
+      <h2>Time series &amp; forecasting</h2>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/FORECASTING-FINANCIAL-INSTRUMENTS-PRICES-WITH-VECM-AND-ARIMA-MODELS">Forecasting Financial Instrument Prices: VECM vs ARIMA</a></h3>
+          <p class="tags">R · Quarto · Cointegration</p>
+          <p>Finds a cointegrated pair among ten price series (Johansen test) and fits a bivariate VECM. The VECM is reparametrised as a VAR, with impulse responses and variance decomposition. Its out-of-sample forecasts are compared with univariate ARIMA models built by the Box–Jenkins procedure, using ex-post forecast error measures.</p>
+        </article>
+      </div>
+
+      <h2>Machine learning</h2>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/Financial-Sentiment-Analysis-using-Neural-Network">Financial Sentiment Analysis</a></h3>
+          <p class="tags">Python · Keras CNN · XGBoost · Random Forest · TF-IDF</p>
+          <p>Classifies about 2,000 financial news sentences as positive or negative. Features are TF-IDF, and oversampling handles class imbalance. The CNN is tuned with Keras-Tuner, and XGBoost and Random Forest with randomised search.</p>
+          <p class="result">Above 80% accuracy. XGBoost did slightly better than the CNN.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/Fraud--Detection-in-transaction-process-using-ML-models">Transaction Fraud Detection</a></h3>
+          <p class="tags">Python · scikit-learn · IEEE-CIS (Kaggle) data</p>
+          <p>Merges Vesta's transaction and identity data, which has more than 300 features, then cleans the data, engineers features and trains logistic regression, decision tree and random forest classifiers.</p>
+          <p class="result">Random forest did best, with ROC-AUC ≈ 0.88 against ≈ 0.76 for logistic regression.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/AnindBasu/Credit-Card-fruad-detection-using-supervised-ML">Credit Card Fraud Detection</a></h3>
+          <p class="tags">Python · SMOTE · Supervised ML</p>
+          <p>Detects fraud in a highly imbalanced card-transaction dataset, using exploratory analysis, SMOTE rebalancing and hyperparameter tuning.</p>
+          <p class="result">Random forest had the best ROC-AUC (99%). Fraud clustered in small amounts and off-peak hours.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/RanaIbrahimli/RR.Project.Anindita.Rana">Reproducible Research: Fraud Detection</a> <span class="badge">Team project</span></h3>
+          <p class="tags">R · ggplot2 · Logistic regression · Random forest</p>
+          <p>A reproducible-research rework of the credit card fraud model, in R. It adds deeper exploratory analysis, feature engineering and model comparison so the original results can be reproduced and extended (with Rana Ibrahimli).</p>
+        </article>
+      </div>
+    </section>
+
     <section id="publications" class="panel" role="tabpanel" aria-labelledby="tab-publications" hidden>
       <h2>Publications</h2>
-      <ul class="pubs">
-        <li>
-          <span class="pub-title">“Digitisation, digitalisation, digital transformation and growth – a study of small and medium enterprises in India.”</span>
-          <a href="https://www.inderscienceonline.com/doi/abs/10.1504/IJGSB.2023.136873">Inderscience Online</a>
-        </li>
-        <li>
-          <span class="pub-title">“The effect of Environment on Innovativeness, Diversification and Research and Development – A Study of Indian Pharma Industry”</span>
-          <a href="https://www.researchgate.net/publication/374846836_The_Effect_of_Organizational_Environment_on_Innovativeness_Diversification_and_Research_and_Development_-A_Study_of_the_Indian_Pharmaceutical_Industry">ResearchGate</a>
-        </li>
-      </ul>
+      <article class="pub">
+        <h3>Digitisation, digitalisation, digital transformation and growth – a study of small and medium enterprises in India</h3>
+        <p class="cite">Anindita Basu &amp; Tamal Datta Chaudhuri · <em>International Journal of Globalisation and Small Business</em>, Vol. 13, No. 4 (2023), pp. 417–433 · DOI <a href="https://doi.org/10.1504/IJGSB.2023.136873">10.1504/IJGSB.2023.136873</a></p>
+        <p>Small and medium enterprises (SMEs) have contributed heavily to India's output and employment for five decades. The paper asks how far listed Indian SMEs have adopted digitisation, digitalisation and digital transformation (DDT), and whether that adoption has fed through to growth.</p>
+        <ul>
+          <li><strong>Method:</strong> rather than interviewing SMEs, the study uses <strong>text mining</strong>, with keywords drawn from the literature, to measure how far each company has adopted DDT.</li>
+          <li><strong>Digitisation index:</strong> the authors build an index that ranks SMEs on IT adoption and flags under-digitised companies. This points to where policy could help.</li>
+          <li><strong>Finding:</strong> the study covers the COVID-19 pandemic, and over that period the effect of digitisation has <em>not yet</em> shown up in sales growth.</li>
+        </ul>
+        <p><a class="button secondary" href="https://www.inderscienceonline.com/doi/abs/10.1504/IJGSB.2023.136873">Read on Inderscience</a></p>
+      </article>
+      <article class="pub">
+        <h3>The Effect of Organizational Environment on Innovativeness, Diversification and Research and Development – A Study of the Indian Pharmaceutical Industry</h3>
+        <p class="cite">Available on ResearchGate</p>
+        <p>A study of how the organisational environment of Indian pharmaceutical companies relates to their innovativeness, their diversification and their research &amp; development activity.</p>
+        <p><a class="button secondary" href="https://www.researchgate.net/publication/374846836_The_Effect_of_Organizational_Environment_on_Innovativeness_Diversification_and_Research_and_Development_-A_Study_of_the_Indian_Pharmaceutical_Industry">Read on ResearchGate</a></p>
+      </article>
 
       <h2>Conferences</h2>
       <ul>
